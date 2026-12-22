@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS Mouse Pilot",
+  "version": "0.1.0",
+  "description": "在本机 Windows 上以真实鼠标轨迹辅助完成 BOSS 直聘当前结果页的逐个沟通。",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://*.zhipin.com/*",
+    "https://zhipin.com/*",
+    "http://127.0.0.1:27831/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BOSS Mouse Pilot",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.zhipin.com/*", "https://zhipin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

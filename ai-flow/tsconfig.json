@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "types": ["node"],
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": true,
+    "paths": {
+      "@ai-flow/adapter-claude-code/runtime": ["./packages/adapters/claude-code/dist/runtime.d.ts"],
+      "@ai-flow/adapter-claude-code/normalize": ["./packages/adapters/claude-code/dist/normalize.d.ts"]
+    }
+  },
+  "include": ["packages/**/*.ts", "test/types/**/*.ts"]
+}

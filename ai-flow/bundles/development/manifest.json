@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/bundle.schema.json",
+  "id": "development",
+  "version": "0.1.0",
+  "components": ["policy-engine", "workflow-engine", "context-manager", "budget-manager", "task-manager"],
+  "workflow": "../../templates/ai/flow/workflow.json",
+  "policy": "../../templates/policy.json"
+}

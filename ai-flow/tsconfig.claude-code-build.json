@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "packages/adapters/claude-code/src",
+    "outDir": "packages/adapters/claude-code/dist"
+  },
+  "include": ["packages/adapters/claude-code/src/runtime.ts", "packages/adapters/claude-code/src/normalize.ts"]
+}

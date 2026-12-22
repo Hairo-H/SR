@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/bundle.schema.json",
+  "id": "lightweight",
+  "version": "0.1.0",
+  "extends": "development",
+  "policyOverrides": { "gates": { "taskFlow": false } }
+}

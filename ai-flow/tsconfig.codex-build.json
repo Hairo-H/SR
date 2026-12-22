@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "packages/adapters/codex/src",
+    "outDir": "packages/adapters/codex/dist"
+  },
+  "include": ["packages/adapters/codex/src/runtime.ts", "packages/adapters/codex/src/normalize.ts"]
+}

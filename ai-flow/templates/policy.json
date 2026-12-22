@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "gates": {
+    "$comment": "一道门一个开关。false = 这道门彻底不生效（不是降级为警告）。",
+    "binding": true,
+    "branch": true,
+    "skillPacks": true,
+    "turnClose": true,
+    "commitAuthorization": true,
+    "popup": true,
+    "popupClick": true,
+    "destructive": true,
+    "watchdog": true,
+    "taskFlow": true,
+    "budget": true
+  },
+  "git": {
+    "$comment": "保护分支：在上面写文件会被拒绝。空数组 = 不按分支拦。",
+    "protected": [
+      "main",
+      "master"
+    ],
+    "protectDetachedHead": true
+  },
+  "commit": {
+    "$comment": "提交口令。必须与 .ai/project.md §4 登记的一致；只在「当轮用户消息」里找，不跨轮继承。",
+    "phrases": [
+      "批准",
+      "approve",
+      "approved"
+    ]
+  },
+  "budget": {
+    "$comment": [
+      "本轮预算。soft 只在注入的上下文里提示；hard 直接拒绝改动型调用。",
+      "hard 下仍然放行：所有读工具、.ai/ 下的写入、以及 allowAtHard 里的收尾脚本——所以被拦的本轮仍能正常收尾。",
+      "本轮只限制调用次数；累计 token 上限由 taskBudget 按 provider usage 计量。"
+    ],
+    "soft": {
+      "calls": 12,
+      "tokens": 0
+    },
+    "hard": {
+      "calls": 15,
+      "tokens": 0
+    },
+    "allowAtHard": [
+      "turn-close",
+      "usage-report",
+      "append-requirement-block",
+      "log-block",
+      "check-(intake-sync|rules-sync|api-docs|handoff|task-flow)",
+      "task-(new|board)",
+      "audit-ai-(budget|memory)",
+      "cost-guard",
+      "flow-guard",
+      "session-intake",
+      "new-session"
+    ],
+    "$compactionNote": "hard 触发时顺手留一个压缩请求（.ai/flow/compact.requested）。设为 false 就只拒绝、不请求压缩。",
+    "requestCompaction": true
+  },
+  "taskBudget": {
+    "$comment": [
+      "一次人类指令到最终回复之间累计 3M tokens；内部多次 LLM 调用或 turn 不重置，下一条人类指令开启新额度。其他调用、时长和失败阈值独立生效。",
+      "tokens 来自账本里 provider 回报的 usage（input+output+cacheRead+cacheWrite），不是字符估算。",
+      "状态在 $DSH_HOME/ai-flow/state/task-budget/，换机器从零开始；阈值留在仓库里，跟着项目走。",
+      "熔断后仍放行收尾脚本与 .ai/ 写入；node src/scripts/task-budget.mjs status|reset 查看或手动重置。"
+    ],
+    "enabled": true,
+    "maxTotalTokens": 3000000,
+    "perTurn": false,
+    "maxModelCalls": 100,
+    "maxToolCalls": 150,
+    "deadlineMinutes": 15,
+    "maxConsecutiveFailures": 3,
+    "maxRepeats": 3,
+    "softRatio": 0.8
+  },
+  "taskFlow": {
+    "$comment": [
+      "任务包：一个需求一个 .ai/tasks/<T-…>/；三个口令 方案通过/拆解通过/开发，都必须带本包 ID。",
+      "globalResources 是跨包独占的父代理资源：同一时刻只能被一个 executing 包的 in-progress 项持有。",
+      "exemptPaths 是流程自己写的文档（intake/台账），不要求落在工作项 scope 内；.ai/ 本身总是豁免。"
+    ],
+    "enabled": true,
+    "maxExecutingPackages": 2,
+    "requireSkill": "coding-workflow",
+    "phrases": {
+      "solution": "方案通过",
+      "breakdown": "拆解通过",
+      "launch": "开发"
+    },
+    "globalResources": [
+      "AGENTS.md",
+      ".ai/constitution.md",
+      ".ai/flow/policy.json",
+      "src/scripts/flow-guard.mjs",
+      "src/scripts/flow-policy.mjs",
+      "src/scripts/turn-close.mjs",
+      "src/scripts/check-task-flow.mjs",
+      "src/scripts/task-new.mjs",
+      "src/scripts/task-board.mjs",
+      "src/scripts/install.mjs",
+      "templates/",
+      ".dsh/skills/coding-workflow/",
+      "README.md",
+      "KIT-LOG.md",
+      "docs/architecture/task-flow.md",
+      "docs/handoff/INDEX.md",
+      "docs/api/CHANGELOG.md"
+    ],
+    "exemptPaths": [
+      "docs/architecture/conversation.md",
+      "docs/architecture/conversation.*.md",
+      "docs/REQUIREMENTS_LOG.md"
+    ]
+  },
+  "compaction": {
+    "$comment": [
+      "压缩在 DSH 里是宿主能力，不是脚本能力：/compact 是用户命令，自动压缩由 compaction-basic 在 token 压力下执行。",
+      "这个块是「意图」的可移植写法：flow-compactor.mjs 读 atIdle 决定轮次结束时压不压；换别的工具时，照 .ai/flow/README.md 的对照表把同样的意图翻译成那边的开关。",
+      "压缩不是免费的：一次摘要调用 + 前缀缓存失效。所以只在会话确实很大时才做。",
+      "档位=激进（用户 2026-10-30 决定）：宿主 compaction-basic 在 15% 压力点就压，保留 5% 尾巴；flow-compactor 退成应急阀（30 万 token 才在轮末压），避免它在 45k 就抢先做一次『近乎重置』的压缩。"
+    ],
+    "enabled": true,
+    "atIdle": {
+      "minTokens": 300000,
+      "cooldownSeconds": 300,
+      "maxAttempts": 3
+    },
+    "midTurn": {
+      "thresholdRatio": 0.15,
+      "retainRatio": 0.05
+    }
+  },
+  "intents": {
+    "$comment": "开口即触发的短指令。只匹配人类消息，且只匹配足够短的消息（长段落里出现同一个词不算）。",
+    "maxChars": 60,
+    "list": {
+      "init": {
+        "match": "初始化项目|初始化|新建项目|绑定项目|从零开始",
+        "context": "用户要求初始化/绑定这个项目。按顺序执行：1) node src/scripts/preflight.mjs 由它决定环境事实；2) node src/scripts/env-check.mjs 缺什么建什么（ai-flow 未落地时先 node ai-flow/src/scripts/install.mjs --target .）；3) skill(\"ai-init\") 只问机器测不出来的那几项，然后写 .ai/project.md 并把 STATUS 改成 SET；4) 再跑一次 env-check 复验，仍 FAIL 就报 STATUS: PARTIAL。"
+      },
+      "doctor": {
+        "match": "检测环境|环境自检|自检|检查环境|env-check|环境检查",
+        "context": "用户要求检测环境。运行 node src/scripts/preflight.mjs --force，再运行 node src/scripts/env-check.mjs，然后逐条报出 FAIL 和 WARN 各自的修复动作；只报「通过」不算回答。"
+      },
+      "status": {
+        "match": "门禁状态|流程状态|流程门禁|flow status",
+        "context": "用户要求看门禁状态。运行 node src/scripts/flow-guard.mjs --status，把 binding / git / gates / offFlag / budget 读给用户，不要复述文档。"
+      },
+      "compact": {
+        "match": "压缩上下文|压缩会话|compact|收缩上下文",
+        "context": "用户要求压缩上下文。压缩不是模型能执行的操作：DSH 里由用户键入 /compact，或由 flow-compactor 在轮次空闲时按 .ai/flow/compact.requested 执行。说明现状，不要声称已经压缩。"
+      }
+    }
+  },
+  "escape": {
+    "$comment": "用户在对话里说这些词即可关闭/恢复门禁。模型说的不算——只读会话账本里的人类消息。",
+    "off": "关闭流程门禁|跳过流程",
+    "on": "开启流程门禁|走流程"
+  },
+  "stacks": {
+    "$comment": "栈 → 规则包路由。skills: 改 source 匹配的文件之前必须先载入的 skill；source: 属于该栈的源码 glob。",
+    "springboot-maven": {
+      "language": "java",
+      "skills": [
+        "java-springboot"
+      ],
+      "source": [
+        "**/*.java"
+      ]
+    },
+    "springboot-gradle": {
+      "language": "java",
+      "skills": [
+        "java-springboot"
+      ],
+      "source": [
+        "**/*.java",
+        "**/*.kt"
+      ]
+    },
+    "java-maven": {
+      "language": "java",
+      "skills": [],
+      "source": [
+        "**/*.java"
+      ]
+    },
+    "java-gradle": {
+      "language": "java",
+      "skills": [],
+      "source": [
+        "**/*.java"
+      ]
+    },
+    "kotlin-gradle": {
+      "language": "kotlin",
+      "skills": [],
+      "source": [
+        "**/*.kt"
+      ]
+    },
+    "node-frontend": {
+      "language": "typescript",
+      "skills": [
+        "frontend"
+      ],
+      "source": [
+        "**/*.{ts,tsx,jsx,vue,svelte,css,scss}"
+      ]
+    },
+    "node-framework": {
+      "language": "typescript",
+      "skills": [
+        "frontend"
+      ],
+      "source": [
+        "**/*.{ts,tsx,jsx,vue,svelte,css,scss}"
+      ]
+    },
+    "node-server": {
+      "language": "typescript",
+      "skills": [],
+      "source": [
+        "**/*.{ts,js,mjs}"
+      ]
+    },
+    "go": {
+      "language": "go",
+      "skills": [],
+      "source": [
+        "**/*.go"
+      ]
+    },
+    "rust": {
+      "language": "rust",
+      "skills": [],
+      "source": [
+        "**/*.rs"
+      ]
+    },
+    "python": {
+      "language": "python",
+      "skills": [],
+      "source": [
+        "**/*.py"
+      ]
+    },
+    "dotnet": {
+      "language": "csharp",
+      "skills": [],
+      "source": [
+        "**/*.cs"
+      ]
+    },
+    "unknown": {
+      "language": "unknown",
+      "skills": [],
+      "source": []
+    }
+  },
+  "$bootstrapNote": "bootstrapPaths = 未绑定期间唯一允许写的路径前缀：控制层可以建，产品代码不行。这样 ai-init 才不会把自己锁在门外。bootstrapCommands = 未绑定期间唯一允许的改动型命令。",
+  "bootstrapPaths": [
+    ".ai/",
+    ".dsh/",
+    "docs/",
+    ".gitignore"
+  ],
+  "bootstrapCommands": [
+    "^node\\s+(?:\"[^\"]*\"?\\S*)?(?:ai-flow[/\\\\])?src[/\\\\]scripts[/\\\\][\\w.-]+\\.mjs",
+    "^git\\s+(init|status|log|diff|branch|remote|rev-parse|config|add)\\b"
+  ],
+  "$comment": [
+    "机器策略。人话写在 .ai/project.md，这里只放「程序必须每轮做出同样判断」的那部分。",
+    "改这个文件不需要重启宿主，也不需要改代码：flow-guard 每次调用都会重新读它；flow-compactor 在每次轮次结束时读它。",
+    "缺省值已内置（src/scripts/flow-policy.mjs）；这个文件只写你要覆盖的键，也可以整份删掉。"
+  ]
+}

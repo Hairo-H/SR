@@ -1,0 +1,17 @@
+{
+  "name": "@local/dsh-task-breaker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./budget": "./budget.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "budget.mjs"
+  ],
+  "description": "Task-level circuit breaker for DSH (host plugin, no source patch)."
+}

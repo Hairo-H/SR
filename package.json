@@ -1,0 +1,25 @@
+{
+    "name":  "boss-mouse-pilot",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "packageManager":  "pnpm@12.9.1",
+    "engines":  {
+                    "node":  "\u003e=22"
+                },
+    "scripts":  {
+                    "typecheck":  "tsc --noEmit",
+                    "test":  "tsx --test tests/all.test.ts",
+                    "build":  "node scripts/build.mjs",
+                    "helper:build":  "node scripts/build-helper.mjs",
+                    "helper:start":  "node dist/helper/server.mjs",
+                    "verify":  "pnpm typecheck \u0026\u0026 pnpm test \u0026\u0026 pnpm build \u0026\u0026 pnpm helper:build"
+                },
+    "devDependencies":  {
+                            "@types/chrome":  "0.3.10",
+                            "@types/node":  "26.6.12",
+                            "esbuild":  "0.28.2",
+                            "tsx":  "4.23.16",
+                            "typescript":  "7.1.2"
+                        }
+}

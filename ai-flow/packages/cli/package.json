@@ -1,0 +1,6 @@
+{
+  "name": "@ai-flow/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "ai-flow": "./bin/ai-flow.mjs" }
+}

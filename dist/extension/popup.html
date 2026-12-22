@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOSS Mouse Pilot</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span class="brand-cursor"></span></div>
+          <div>
+            <p class="eyebrow">稳妥一点的投递节奏</p>
+            <h1>BOSS Mouse Pilot</h1>
+          </div>
+        </div>
+        <span class="local-note"><span class="local-note-dot" aria-hidden="true"></span>本机运行 · 不经过云端</span>
+      </header>
+
+      <section class="status-grid" aria-label="连接状态">
+        <article class="status-card">
+          <div class="status-label"><span id="pageDot" class="dot warn"></span>当前页面</div>
+          <strong id="pageValue">正在检查…</strong>
+          <span id="pageState" class="status-note">仅支持岗位结果页</span>
+        </article>
+        <article class="status-card">
+          <div class="status-label"><span id="helperDot" class="dot warn"></span>鼠标助手</div>
+          <strong id="helperValue">正在检查…</strong>
+          <span id="helperState" class="status-note">正在自动检查本机鼠标助手…</span>
+        </article>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" data-tone="neutral" hidden></div>
+
+      <section id="setupView" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">本次任务</p>
+            <h2>先看一眼，再开始</h2>
+          </div>
+        </div>
+
+        <form id="startForm" novalidate>
+          <div class="field-grid">
+            <label class="field" for="countInput">
+              <span class="field-title">目标数量</span>
+              <span class="input-wrap"><input id="countInput" type="number" min="1" max="50" step="1" value="3" inputmode="numeric" /><span class="unit">个岗位</span></span>
+              <small>本次最多确认完成的岗位数，1–50。</small>
+            </label>
+          </div>
+
+          <p id="startHint" class="hint" aria-live="polite"></p>
+          <button id="startBtn" class="primary-button" type="submit" disabled>
+            <span>开始逐个沟通</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="safety-note">
+          <span class="safety-icon" aria-hidden="true">✓</span>
+          <p>只处理当前结果页；遇到安全验证、访问异常或连续 3 次未完成会停下。待确认岗位不会自动重试。</p>
+        </div>
+
+        <details class="first-run">
+          <summary>首次使用：双击启动鼠标助手</summary>
+          <ol>
+            <li>双击项目根目录的 <code>启动鼠标助手.cmd</code>，弹出的窗口最小化即可。</li>
+            <li>在扩展页重新加载 <code>dist/extension</code>，然后刷新 BOSS 岗位结果页。</li>
+            <li>回到这里等待自动检查；页面与助手都就绪后，“开始逐个沟通”会自动启用。</li>
+          </ol>
+        </details>
+
+        <button id="clearLedgerBtn" class="quiet-button" type="button">清空本机投递记录</button>
+      </section>
+
+      <section id="runView" class="panel run-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">运行中 · 请勿移动鼠标</p>
+            <h2>把鼠标交给它</h2>
+          </div>
+          <span id="phaseBadge" class="phase-badge" data-phase="preparing">准备中</span>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-copy"><span>已确认完成</span><strong id="progressText">0 / 3</strong></div>
+          <div id="progressBar" class="progress-bar" role="progressbar" aria-label="确认完成进度" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><strong id="runDelivered">0</strong><span>已确认</span></div>
+          <div class="metric"><strong id="runSkipped">0</strong><span>已跳过</span></div>
+          <div class="metric"><strong id="runFailed">0</strong><span>未确认</span></div>
+        </div>
+
+        <div class="current-card">
+          <p class="section-kicker">当前岗位</p>
+          <p id="currentTitle" class="current-title">正在准备…</p>
+          <p id="runMessage" class="run-message" aria-live="polite">正在检查本机鼠标助手和页面…</p>
+        </div>
+
+        <div class="run-actions">
+          <button id="pauseBtn" class="secondary-button" type="button">暂停</button>
+          <button id="stopBtn" class="danger-button" type="button">停止本次</button>
+        </div>
+        <p class="run-footnote">可关闭弹窗，任务在页面内继续。暂停在正在处理的岗位完成后生效；停止不会撤回已经确认的沟通。</p>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-line"></span>
+        <span>本地规则保护 · 不绕过验证码</span>
+        <span class="footer-line"></span>
+      </footer>
+    </main>
+    <script src="popup.js" defer></script>
+  </body>
+</html>

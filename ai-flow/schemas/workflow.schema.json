@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "initial", "states"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "controlStrength": { "const": "L2" },
+    "initial": { "type": "string" },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "transitions": { "type": "array", "items": { "type": "string" } },
+          "requiredArtifacts": { "type": "array", "items": { "type": "string" } },
+          "requiresApproval": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

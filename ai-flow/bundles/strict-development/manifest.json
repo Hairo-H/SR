@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/bundle.schema.json",
+  "id": "strict-development",
+  "version": "0.1.0",
+  "extends": "development",
+  "policyOverrides": { "gates": { "taskFlow": true, "protection": true } },
+  "workflow": "../../templates/ai/flow/workflow.json"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@ai-flow/adapter-dsh",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["src", "dist"],
+  "exports": {
+    ".": "./src/index.mjs",
+    "./normalize": { "types": "./dist/normalize.d.ts", "import": "./dist/normalize.js" },
+    "./runtime": { "types": "./dist/runtime.d.ts", "import": "./dist/runtime.js" }
+  },
+  "scripts": { "prepack": "npm run build --prefix ../../.." }
+}

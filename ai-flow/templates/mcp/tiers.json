@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "note": "Every turn budget lives here, never in mcp-gate.mjs: change a tier's `turns` and the engine follows. A machine may override any of it in $DSH_HOME/ai-flow/mcp.json, merged by tier key and by server name.",
+  "tiers": {
+    "L0": {
+      "label": "always-on",
+      "turns": 0,
+      "autoOn": true,
+      "autoOff": false,
+      "confirm": false,
+      "guide": "Stays mounted for the whole session; the engine only reports it and never switches it off."
+    },
+    "L1": {
+      "label": "frequent",
+      "turns": 24,
+      "autoOn": true,
+      "autoOff": false,
+      "confirm": false,
+      "guide": "Mounted by default and never switched off automatically; idle rounds are reported only."
+    },
+    "L2": {
+      "label": "occasional",
+      "turns": 6,
+      "autoOn": false,
+      "autoOff": true,
+      "confirm": false,
+      "guide": "Mounted on demand and switched off after `turns` idle rounds."
+    },
+    "L3": {
+      "label": "rare",
+      "turns": 2,
+      "autoOn": false,
+      "autoOff": true,
+      "confirm": true,
+      "guide": "Ask before mounting, then switch it off after `turns` idle rounds."
+    }
+  },
+  "defaults": {
+    "tier": "L2"
+  },
+  "detect": {
+    "defaultTier": "L2",
+    "pins": {},
+    "byToolCount": [
+      { "atLeast": 12, "tier": "L3" },
+      { "atLeast": 4, "tier": "L2" }
+    ]
+  },
+  "sources": [
+    { "path": ".dsh/mcp.json", "key": "mcpServers" },
+    { "path": "$DSH_HOME/mcp.json", "key": "mcpServers" }
+  ]
+}

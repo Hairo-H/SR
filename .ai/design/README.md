@@ -1,0 +1,1 @@
+Write one `<YYYY-MM-DD>-<slug>.md` per design decision that needs prose longer than a decision record: the options weighed, the shape chosen, what it costs to undo. This is this project's memory — it never travels inside the kit, only this line does.

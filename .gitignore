@@ -1,0 +1,9 @@
+.ai/flow/profile.json
+.ai/flow/off
+.ai/flow/compact.requested
+.ai/flow/compaction.log
+.ai/flow/state/
+.ai/environment/state/
+
+# ai-flow: human draft inbox — uncommitted intent, never commit it
+docs/architecture/conversation.session.md

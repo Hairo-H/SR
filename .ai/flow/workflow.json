@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schemas/workflow.schema.json",
+  "version": 2,
+  "controlStrength": "L2",
+  "initial": "planning",
+  "states": {
+    "planning": { "transitions": ["plan_review"], "requiredArtifacts": ["plan.md"] },
+    "plan_review": { "transitions": ["decomposing"], "requiresApproval": true },
+    "decomposing": { "transitions": ["task_review"], "requiredArtifacts": ["breakdown.md"] },
+    "task_review": { "transitions": ["implementing"], "requiresApproval": true },
+    "implementing": { "transitions": ["verifying"] },
+    "verifying": { "transitions": ["finished"], "requiredArtifacts": ["verification.json"] },
+    "finished": { "transitions": [] }
+  }
+}

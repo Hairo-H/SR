@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "kind": "portable-ai-flow-kit",
+  "entry": "README.md",
+  "node": ">=20"
+}

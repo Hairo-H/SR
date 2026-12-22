@@ -1,0 +1,30 @@
+{
+  "name": "@ai-flow/governance-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable Agent Development Control Plane",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "packages/adapters/*",
+    "packages/services/*"
+  ],
+  "bin": {
+    "ai-flow": "./packages/cli/bin/ai-flow.mjs"
+  },
+  "scripts": {
+    "test": "node test/run-all.mjs",
+    "test:runtime": "node test/governance-runtime.test.mjs",
+    "check": "npm run build && node --check packages/core/src/index.mjs && node --check packages/services/project-state/src/index.mjs && node --check packages/adapters/dsh/src/index.mjs && node --check packages/adapters/codex/src/index.mjs && node --check packages/adapters/codex/bin/pre-tool-use.mjs && node --check packages/adapters/claude-code/src/index.mjs && node --check packages/adapters/claude-code/bin/pre-tool-use.mjs && node --check packages/adapters/shared/src/hook-policy.mjs && node --check packages/cli/src/host-hooks.mjs && node --check packages/cli/bin/ai-flow.mjs && npm run typecheck",
+    "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.types.json",
+    "build": "tsc --project tsconfig.build.json && tsc --project tsconfig.state-build.json && tsc --project tsconfig.dsh-build.json && tsc --project tsconfig.codex-build.json && tsc --project tsconfig.claude-code-build.json",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "6.0.2"
+  }
+}

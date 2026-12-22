@@ -1,0 +1,41 @@
+﻿intake segments: 1 (conversation.md)
+blocks: 13 (1-13), ledger rows: 13
+draft inbox: empty (docs/architecture/conversation.session.md)
+intake sync: OK — global block numbers ordered across segments, every block ledgered, no orphan row.
+[PASS] AGENTS.md — 199 lines (budget 200)
+[PASS] .ai/constitution.md — 469 lines (budget 470)
+budget audit: OK
+[PASS] .ai/rules/README.md — 52 lines (budget 60)
+
+rules sync: OK — 0 rule(s), all indexed and complete.
+[PASS] docs/api/README.md
+[PASS] docs/api/conventions.md
+[PASS] docs/api/CHANGELOG.md
+[WARN] no route inventory (docs/api/openapi.json or --inventory) — structure checked, drift unverified
+
+api-docs: PASS — 0 endpoint document(s), 0 route(s) documented.
+[PASS] docs/handoff/ — 0 indexed, 0 document(s)
+handoff check: OK
+[PASS] T-20261221-boss-mouse-mvp — state done, 1 item(s)
+[PASS] (diff) — state -, 0 item(s)
+check-task-flow: PASS
+[PASS] .ai/memory.md — all nine layers declared
+[PASS] .ai/architecture/ — n/a, reason recorded
+[PASS] .ai/decisions/ — n/a, reason recorded
+[PASS] .ai/specs/boss-mouse-pilot.md — active, entry present
+[PASS] .ai/flow/policy.json — active, entry present
+[PASS] .ai/logs/2026-12-21-boss-mouse-bootstrap.md — active, entry present
+[PASS] .ai/rules/README.md — active, entry present
+[PASS] .ai/tasks/README.md — active, entry present
+[PASS] .ai/checklists/ — n/a, reason recorded
+[PASS] .ai/verification/ — n/a, reason recorded
+[PASS] .ai/current.md — 10/120 lines
+[PASS] .ai/session.md — pointer, 5 lines
+[PASS] .ai/logs/ — 5 process log(s), names conform
+[PASS] .ai/tasks/T-20261221-boss-mouse-mvp — done, recorded in .ai/logs/2026-12-21-boss-mouse-completion.md
+
+memory audit: OK
+current memory: WARN .ai/flow/current.json not found — opt in with: node src/scripts/current-memory.mjs adopt
+cost-guard: WARN — 19 calls this turn (session ledger (slug:--E-DeepseekHarness-workspace-SR--, turn 1627); warn 15 (policy.budget.soft.calls), deny 20 (policy.budget.hard.calls)).
+
+turn-close: PASS — all gates green.

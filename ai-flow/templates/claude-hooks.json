@@ -1,0 +1,63 @@
+{
+  "$comment": [
+    "项目级接线（备选）。DSH 用户优先用 `node src/scripts/install.mjs --machine`：",
+    "一次接线覆盖所有装了本 kit 的项目，之后每个新项目只需复制文件，不用改宿主、不用重启。",
+    "",
+    "本文件是给「按项目接线」的场景（例如 Claude Code，或你自己的 profile 里只想管一个项目）。",
+    "接线方式：宿主 profile → dsh-hooks-claude-code → configPath 指向本文件，并且必须设 projectDir，",
+    "否则 ${CLAUDE_PROJECT_DIR} 不会被替换（源里的替换发生在挂载时，用 config.projectDir 的值）。",
+    "",
+    "hooks.json 只在宿主启动时解析一次：改这个文件要重启宿主；改 flow-guard.mjs 不用（每次都重跑）。",
+    "",
+    "拒绝通过 stdout 的 hookSpecificOutput.permissionDecision=deny 表达，exit code 保持 0 ——",
+    "本宿主的 shell 层会把 exit 2 压成 1，靠退出码拦不住任何东西。",
+    "",
+    "读类工具不在 matcher 里，所以 read/glob/grep 不会产生任何子进程开销。"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/src/scripts/flow-guard.mjs\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write|edit|apply_patch|str_replace_editor|multi_edit|notebook_edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/src/scripts/flow-guard.mjs\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "pwsh|bash|shell|cmd|sh",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/src/scripts/flow-guard.mjs\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/src/scripts/flow-guard.mjs\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

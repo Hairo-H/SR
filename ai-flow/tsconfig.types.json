@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": true,
+    "paths": {
+      "@ai-flow/adapter-claude-code/runtime": ["./packages/adapters/claude-code/dist/runtime.d.ts"],
+      "@ai-flow/adapter-claude-code/normalize": ["./packages/adapters/claude-code/dist/normalize.d.ts"]
+    }
+  },
+  "include": ["packages/core/src/contracts.ts", "packages/core/dist/**/*.d.ts", "packages/adapters/dsh/dist/**/*.d.ts", "packages/adapters/codex/dist/**/*.d.ts", "packages/adapters/claude-code/dist/**/*.d.ts", "packages/services/project-state/dist/**/*.d.ts", "test/types/**/*.ts"]
+}
