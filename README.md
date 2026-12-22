@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BOSS Mouse Pilot
 
 在 Windows 上，通过 Chrome / Edge 扩展和本机鼠标助手，按你设置的数量逐个打开当前 BOSS 直聘岗位结果页中的岗位，使用真实系统鼠标点击左侧岗位卡片、“立即沟通”和“留在此页”，并用本机记录避免重复投递。
@@ -135,3 +136,7 @@ pnpm helper:start
 - `docs/requirements.md`：需求、边界与验收口径。
 - `docs/design.md`：组件、状态机、接口与安全设计。
 - `docs/test-report.md`：本次本地验证实际输出与未验证声明。
+=======
+# SR
+A browser extension for submitting resumes on BOSS Zhipin (www.zhipin.com). Boss 招聘自动投递简历的浏览器拓展
+>>>>>>> 1f23b6e567792392eda8b2e0f7c3c2e0a98f527a
